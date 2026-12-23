@@ -25,7 +25,7 @@ const CONTACT = {
   whatsapp:{ display:"+98 901 137 7877", link:"https://wa.me/989011377877" },
   instagram:{ display:"@artanouriii", link:"https://www.instagram.com/artanouriii" },
   // LinkedIn: paste your profile link here and the chip appears next to WhatsApp and Instagram
-  linkedin:{ display:"Arta Noori", link:"https://www.linkedin.com/in/arta-noori-shahbolaghi-1a2234359" }
+  linkedin:{ display:"Arta Noori", link:"https://www.linkedin.com/in/hossein-arta-noori-shahbolaghi-1a2234359" }
 };
 /* Your own two films / دو ویدیوی شخصی:
    logoAd: plays on a loop in the middle of Arta Studio, its sound rising as you walk up to it
