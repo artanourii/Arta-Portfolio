@@ -7,9 +7,9 @@ const ICON = {
 
 
 Object.assign(TX.en,{fsOn:"Full screen",fsOff:"Exit full screen",a2hs:"For full screen, tap Share {s} and then “Add to Home Screen”",li:"LinkedIn",enterHint:"Tap to enter",tapSound:"Tap for sound",toLight:"Lights on",toDark:"Lights off",loading:"Lighting the set",
- noGL:"Your browser can't show the 3D studio, reach me on WhatsApp or Instagram @artanourii"});
+ noGL:"Your browser can't show the 3D studio, reach me on WhatsApp or Instagram @artanouriii"});
 Object.assign(TX.fa,{fsOn:"تمام‌صفحه",fsOff:"خروج از تمام‌صفحه",a2hs:"برای تمام‌صفحه، دکمه‌ی اشتراک‌گذاری {s} رو بزن و بعد «Add to Home Screen» رو انتخاب کن",li:"لینکدین",enterHint:"برای ورود بزن",tapSound:"برای صدا بزن",toLight:"روشن کردن نور",toDark:"خاموش کردن نور",loading:"در حال روشن کردن ست",
- noGL:"مرورگرت استودیوی سه‌بعدی رو نشون نمی‌ده، از واتس‌اپ یا اینستاگرام ‎@artanourii در تماس باش"});
+ noGL:"مرورگرت استودیوی سه‌بعدی رو نشون نمی‌ده، از واتس‌اپ یا اینستاگرام ‎@artanouriii در تماس باش"});
 ICON.sun=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 ICON.li=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.4V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>`;
 ICON.mute=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>`;

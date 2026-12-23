@@ -23,7 +23,7 @@
    ========================================================= */
 const CONTACT = {
   whatsapp:{ display:"+98 901 137 7877", link:"https://wa.me/989011377877" },
-  instagram:{ display:"@artanourii", link:"https://www.instagram.com/artanourii" },
+  instagram:{ display:"@artanouriii", link:"https://www.instagram.com/artanouriii" },
   // LinkedIn: paste your profile link here and the chip appears next to WhatsApp and Instagram
   linkedin:{ display:"Arta Noori", link:"https://www.linkedin.com/in/arta-noori-shahbolaghi-1a2234359" }
 };
@@ -38,7 +38,7 @@ const FEATURES = {
   logoAd:{src:"https://artanourii.github.io/arta-videos-4/logo-ad.mp4",poster:"videos/logo-ad.jpg",r:"9/16",sound:true,
     t:{en:"ARTA NOORI",fa:"آرتا نوری"},m:{en:"Logo film",fa:"تیزر لوگو"}},
   instagramAd:{src:"https://artanourii.github.io/arta-videos-4/instagram-ad.mp4",poster:"videos/instagram-ad.jpg",r:"9/16",sound:true,
-    t:{en:"@artanourii on Instagram",fa:"پیج اینستاگرام @artanourii"},m:{en:"Follow for new films",fa:"برای دیدن کارهای جدید فالو کن"}},
+    t:{en:"@artanouriii on Instagram",fa:"پیج اینستاگرام @artanouriii"},m:{en:"Follow for new films",fa:"برای دیدن کارهای جدید فالو کن"}},
   // midHall: floats in the middle of the hall, halfway down the studios, as a break; tap for full screen with sound
   midHall:{src:"https://artanourii.github.io/arta-videos-5/fashion.mp4",poster:"videos/fashion.jpg",r:"9/16",sound:true,
     t:{en:"Move to the Beat",fa:"با ریتم حرکت کن"},m:{en:"Take a break, watch this",fa:"یه لحظه وایسا، اینو ببین"}}
