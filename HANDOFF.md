@@ -9,7 +9,7 @@ Branch: `claude/funny-johnson-xoghyu`. The site is static: `index.html`, `css/st
 
 ## What the site does
 
-- Entrance with the 3D AN logo; WhatsApp (+98 901 137 7877) and Instagram (@artanourii) chips; language switch (English default, Persian RTL); dark/light mode with the white/black logo files in `assets/`.
+- Entrance with the 3D AN logo; WhatsApp (+98 901 137 7877) and Instagram (@artanouriii) chips; language switch (English default, Persian RTL); dark/light mode with the white/black logo files in `assets/`.
 - Arta Studio: floating panels (about, résumé, skills, services, clients) and the logo film (`videos/logo-ad.mp4`, silent loop) in a 3D glass frame that rises into place after the camera passes through the lobby logo. Both own films are 3D frames (`buildFeatureFilms` in `js/app.js`), so solid objects hide them correctly.
 - One continuous scroll path down a hall of 16 brand studios, in facing pairs, in this order: Asus Iran, Aparat, Respina, Hamrahe Aval, Snapp, Azkivam (Arta's choice), then by number of films: Makeup, Dream Salon, Analiz Fix, Niro Motor, IT Mall, Farmanieh Club, Dicardo, Emarat Zarrin, Mahan Net, and My Tiktok Video always last. At each studio the camera turns, enters a tunnel of 3D glass frames (one per film), passes between them, faces the brand wall, cranes up and flies back out. Reverse scroll plays it backwards.
 - Tapping a frame opens the film full screen with sound; Esc, ✕, reverse scroll or swipe down closes it.
