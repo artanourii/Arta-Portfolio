@@ -23,13 +23,13 @@ My portfolio site: a cinematic 3D film studio built with three.js. Scrolling mov
 
 ## Adding a video / اضافه کردن ویدیو
 
-1. Copy the file into `videos/`, e.g. `videos/mixland-01.mp4`.
+1. Copy the file into `videos/`, e.g. `videos/my-film-01.mp4`.
    فایل رو بذار توی پوشه‌ی `videos`.
 2. In `js/content.js`, find the film and fill in `src`:
    توی `js/content.js` ویدیو رو پیدا کن و آدرسش رو توی `src` بنویس:
 
    ```js
-   {t:{en:"Sour cherry pour",fa:"ریزش مربای آلبالو"}, ..., src:"videos/mixland-01.mp4", r:"9/16"}
+   {t:{en:"My film",fa:"ویدیوی من"}, ..., src:"videos/my-film-01.mp4", r:"9/16"}
    ```
 
    `r` is the frame shape: `"9/16"` vertical, `"16/9"` horizontal.

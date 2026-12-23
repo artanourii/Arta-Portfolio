@@ -1128,11 +1128,14 @@ function drawPoster(F){
   const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,s.c.bg2);bg.addColorStop(1,s.c.bg);g.fillStyle=bg;g.fillRect(0,0,W,H);
   const gl=g.createRadialGradient(W*.3,H*.22,0,W*.3,H*.22,Math.max(W,H)*.7);gl.addColorStop(0,s.c.acc+"cc");gl.addColorStop(1,s.c.acc+"00");g.fillStyle=gl;g.fillRect(0,0,W,H);
   if(F.posterImg){const im=F.posterImg,k=Math.max(W/im.width,H/im.height);g.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k)}
+  F.posterTex.needsUpdate=true;
+  // the play sign is only for a film you have not reached yet: once it starts by itself or is opened, the sign goes for good
+  if(F.reached)return;
   const r=Math.min(W,H)*.09;g.fillStyle="rgba(255,255,255,.18)";g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=r*.06;
   g.beginPath();g.arc(W/2,H/2,r,0,Math.PI*2);g.fill();g.stroke();
   g.fillStyle="#fff";g.beginPath();g.moveTo(W/2-r*.3,H/2-r*.42);g.lineTo(W/2+r*.48,H/2);g.lineTo(W/2-r*.3,H/2+r*.42);g.closePath();g.fill();
-  F.posterTex.needsUpdate=true;
 }
+function reachFilm(F){if(!F.reached){F.reached=true;drawPoster(F)}}
 function drawCaption(F){
   if(!F.capCv)return;
   const cv=F.capCv,g=cv.getContext("2d"),W=cv.width,H=cv.height,s=F.s,v=F.v,fa=lang==="fa";
@@ -1225,6 +1228,7 @@ function updateFrames(dt){
     if(!F.v.src||!sameOrigin(F.v.src))continue;
     F.G.getWorldPosition(tmp);const d=tmp.distanceTo(cp);
     const want=F.set===setIdx&&d<8&&near.has(F)&&!(playerEl&&playerFrame===F)&&!document.hidden;
+    if(want)reachFilm(F);
     if(!F.video&&F.set===setIdx&&pre.has(F)&&d<16&&!F.v._bad){
       const vd=document.createElement("video");vd.crossOrigin="anonymous";Object.assign(vd,{src:wallOf(F.v.src),muted:true,loop:true,playsInline:true,preload:"auto"});vd.setAttribute("playsinline","");
       F.video=vd;vd.addEventListener("playing",()=>{if(F.video!==vd)return;if(!F.vtex){F.vtex=new THREE.VideoTexture(vd);F.vtex.encoding=THREE.sRGBEncoding}F.screenMat.map=F.vtex;F.screenMat.needsUpdate=true},{once:true});
@@ -1280,6 +1284,7 @@ function updateFeatureFilm(F,cp){
   if(F.G.visible){
     F.G.getWorldPosition(tmp);const d=tmp.distanceTo(cp);
     const want=mode==="hall"&&d<F.range&&e>.5&&!playerEl&&!document.hidden;
+    if(want)reachFilm(F);
     if(want&&!F.video)makeFeatVideo(F);
     F.want=want;const v=F.video;
     if(v&&!F.v._bad){
@@ -1331,7 +1336,7 @@ canvas.addEventListener("click",e=>{
     // a film that is small on screen: the camera flies over to it first; the film in front of you, or any film big
     // enough to see well, opens straight away (wide shots of tall two-row walls stand well back, so distance is no guide)
     if(j>=0){const at=Math.abs(sp-S.u.stop[j])<.35,r=frameRect(F);if(!at&&r.height<innerHeight*.22&&r.width<innerWidth*.22){goFilm(j);return}}}
-  if(F){playerFrame=F;openPlayer(F.v,()=>frameRect(F),F.video?F.video.currentTime:0);return}
+  if(F){playerFrame=F;reachFilm(F);openPlayer(F.v,()=>frameRect(F),F.video?F.video.currentTime:0);return}
   const i=pickSign(e.clientX,e.clientY);if(i>=0&&i!==setIdx)enterSet(i);
 });
 canvas.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")canvas.style.cursor=pickPlaque(e.clientX,e.clientY)||pickEnd(e.clientX,e.clientY)||pickFrame(e.clientX,e.clientY)||pickFeatureFilm(e.clientX,e.clientY)||pickSign(e.clientX,e.clientY)>=0||(mode==="hall"&&pickPanel(e.clientX,e.clientY)>=0)?"pointer":""},{passive:true});
@@ -2122,7 +2127,8 @@ function openPlayer(v,getRect,startAt){
     ${v.src?`<video src="${v.src}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture autoplay playsinline></video>`:`<div class="slot" style="--sa:#ffffff22;--sb:#111"><div><span class="play" style="margin:0 auto 18px">${ICON.play}</span>${T().soon}</div></div>`}</div>`);
   Object.assign(pl.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
   document.body.appendChild(pl);playerEl=pl;pl.querySelector(".x").onclick=closePlayer;pl.getBoundingClientRect();
-  const pv=pl.querySelector("video");if(pv){pv.muted=false;pv.volume=1;if(startAt>0)pv.addEventListener("loadedmetadata",()=>{pv.currentTime=startAt},{once:true})}
+  // it carries on from where the film on the wall was; a film about to end starts over instead of stopping at once
+  const pv=pl.querySelector("video");if(pv){pv.muted=false;pv.volume=1;if(startAt>0)pv.addEventListener("loadedmetadata",()=>{if(pv.duration-startAt>3)pv.currentTime=startAt},{once:true})}
   setTimeout(()=>{pl.classList.add("full");pl._fullAt=performance.now();Object.assign(pl.style,{left:"0px",top:"0px",width:innerWidth+"px",height:innerHeight+"px"});pl.querySelector(".x").focus()},20);
 }
 function closePlayer(){
