@@ -17,8 +17,9 @@ self.addEventListener("fetch",e=>{
       const net=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>hit);
       if(hit){e.waitUntil(net);return hit}return net}));
   }else{
-    // page, code and styles: network first, saved copy only when offline
-    e.respondWith(caches.open("ans-page-v1").then(async c=>{try{const res=await fetch(r);if(res.ok)c.put(r,res.clone());return res}
+    // page, code and styles: network first, always asking the server whether they changed (the phone's own browser
+    // cache could otherwise hand back an older copy for a few minutes), saved copy only when offline
+    e.respondWith(caches.open("ans-page-v1").then(async c=>{try{const res=await fetch(u.href,{cache:"no-cache",credentials:"same-origin"});if(res.ok)c.put(r,res.clone());return res}
       catch(err){const hit=await c.match(r);if(hit)return hit;throw err}}));
   }
 });
